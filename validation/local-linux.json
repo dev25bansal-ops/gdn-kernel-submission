@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "validation_date": "2026-12-31",
+  "scope": "Local Linux organizer development evaluation and supplemental diagnostics",
+  "runtime_source": {
+    "candidate_archive_sha256": "d835dce2611b80e6574b9cd85685dbf9b703c31511703f437b44770d7a84ff1d",
+    "files_sha256": {
+      "solution.py": "30e677de4ec6fd65dc9e8127447ca58b975a83ade3d27404167125cc3cdc4b2c",
+      "backbone.py": "761c2323be0c0b3536b9cfbca9c2ce954fb72d215bef70ab51317602921ebb8f",
+      "gdn_prefill_triton.py": "5b05412bbfa3c69f6319315255eab5d13813dffb1b3a5b83e03f03709335c111",
+      "gdn_int8.py": "921f952fe67cb7eb0e3c52840b1b67f371db0283ff1fa907f2d6346cf44e5d90",
+      "gdn_cuda_kernels.cu": "8302edc8242af8cfe26d82e7356eaefaaa012206a0264a8ee4c75765dfb29525"
+    },
+    "identity": "All five runtime files are byte-identical to the successful Linux candidate."
+  },
+  "reference_upload": {
+    "filename": "submission_ready.zip",
+    "sha256": "1303fed60bc8344a9ad1f28ec2a0083fcafed525c75214d4724c9db12eae2000",
+    "bytes": 95415,
+    "note": "The packaging script preserves all member bytes but uses fixed ZIP metadata; its archive checksum may differ."
+  },
+  "submission_files": {
+    "backbone.py": {
+      "bytes": 24014,
+      "sha256": "761c2323be0c0b3536b9cfbca9c2ce954fb72d215bef70ab51317602921ebb8f"
+    },
+    "docs/backbone.pdf": {
+      "bytes": 34066,
+      "sha256": "3fd43863d6a267844da5a83a823de76298e88c44ca6b172b5360947f65b00c9e"
+    },
+    "docs/conv1d_decode.pdf": {
+      "bytes": 3648,
+      "sha256": "7d7f927a668f195ab8fe738d9823a0d553d5e01782dd430bb05399efbd217095"
+    },
+    "docs/conv1d_prefill.pdf": {
+      "bytes": 4086,
+      "sha256": "d4f61144267bbc2f6979717aa172314e7f4993a3b8912e6680c0ada120d27870"
+    },
+    "docs/gated_rmsnorm.pdf": {
+      "bytes": 3473,
+      "sha256": "be59115c8e8cfc68758b5942eb77740bc1049aeb6cba86eab72d500610ce9f04"
+    },
+    "docs/gdn_decode.pdf": {
+      "bytes": 5170,
+      "sha256": "32d197793b8b81ae4eb1f7d2d0e880c6c37ba44630e8e27136521eef7d3b8235"
+    },
+    "docs/gdn_prefill.pdf": {
+      "bytes": 4335,
+      "sha256": "942a246d24cf9c6faf6dae037bfb021da17d016b9a29d49a4eaef9cf3bf06da2"
+    },
+    "final_presentation.pptx": {
+      "bytes": 45362,
+      "sha256": "5202179f6fb6125c8e7ad9ec3e903a5abcb28e0ce0b63f113134c716357d22fc"
+    },
+    "gdn_cuda_kernels.cu": {
+      "bytes": 44965,
+      "sha256": "8302edc8242af8cfe26d82e7356eaefaaa012206a0264a8ee4c75765dfb29525"
+    },
+    "gdn_int8.py": {
+      "bytes": 13989,
+      "sha256": "921f952fe67cb7eb0e3c52840b1b67f371db0283ff1fa907f2d6346cf44e5d90"
+    },
+    "gdn_prefill_triton.py": {
+      "bytes": 27946,
+      "sha256": "5b05412bbfa3c69f6319315255eab5d13813dffb1b3a5b83e03f03709335c111"
+    },
+    "README.md": {
+      "bytes": 4603,
+      "sha256": "67629e1922760b151e29797aa26139c091681fb1ddc99a5891602912d7427599"
+    },
+    "requirements.txt": {
+      "bytes": 187,
+      "sha256": "18781644598506cf19a07166cf7fc19a85d781fa54a43babdde221ba71b4140f"
+    },
+    "solution.py": {
+      "bytes": 4304,
+      "sha256": "30e677de4ec6fd65dc9e8127447ca58b975a83ade3d27404167125cc3cdc4b2c"
+    }
+  },
+  "environment": {
+    "os": "Ubuntu 25.04 under WSL2",
+    "python": "3.12.16",
+    "pytorch": "2.14.0+cu130",
+    "pytorch_cuda": "13.0",
+    "triton": "3.8.0",
+    "nvcc": "13.0.88",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "gpu_memory_bytes": 8518369280
+  },
+  "standard_evaluation": {
+    "kernel_correctness_cases": 58,
+    "kernel_speedups": {
+      "conv1d_prefill": 27.02936716545857,
+      "conv1d_decode": 6.928405085725939,
+      "gdn_prefill": 10.888415823043202,
+      "gdn_decode": 7.939475158456005,
+      "gated_rmsnorm": 12.198144578852697
+    },
+    "e2e_correctness": {
+      "top1": 0.9865654110908508,
+      "top1_strict": 0.9783878326416016,
+      "positions": 1712,
+      "mismatches": 23,
+      "kl_mean": 0.0010037809464033345,
+      "kl_max": 0.007597284826476706,
+      "finite": true,
+      "passed": true
+    },
+    "e2e_speedup": 4.039855816408333,
+    "timing_shapes": 16,
+    "e2e_scenarios": 4,
+    "shared_weights": false,
+    "wall_seconds": 167.2
+  },
+  "supplemental": {
+    "operational_passed": true,
+    "kernel_cases": 10,
+    "e2e_scenarios": 3,
+    "runs": 1,
+    "synthetic_aggregate": {
+      "positions": 266,
+      "mismatches": 2,
+      "top1": 0.9924812030075187,
+      "top1_strict": 0.9774436090225563,
+      "kl_mean": 0.0007700311966175176,
+      "kl_max": 0.00571882487545554
+    },
+    "synthetic_aggregate_meets_numeric_limits": true,
+    "synthetic_sample_diagnostic_failures": [],
+    "official_gate": false
+  },
+  "limitations": {
+    "competition_l4_validated": false,
+    "hidden_tests_validated": false,
+    "omitted_supplemental_scenarios": [
+      "prefill_b8_t4096",
+      "decode_b64_ctx1024"
+    ],
+    "omission_reason": "Two larger supplemental end-to-end cases were omitted on the local 8 GB GPU.",
+    "timing_scope": "Local GPU and stated organizer development shapes only.",
+    "synthetic_accuracy_scope": "Supplemental synthetic samples are separate from the organizer accuracy gate."
+  }
+}

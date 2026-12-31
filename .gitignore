@@ -1,0 +1,66 @@
+# Python, CUDA, and Triton build caches
+__pycache__/
+*.py[cod]
+.build/
+.triton/
+.triton-cache/
+*.so
+*.dll
+*.dylib
+*.o
+*.obj
+*.a
+*.lib
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environments and credentials
+.venv/
+venv/
+env/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# Model files and separately supplied organizer assets
+model/
+models/
+weights/
+checkpoints/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+/organizer/
+/handout/
+/data/
+
+# Generated packages, benchmark outputs, and local study material
+dist/
+build/
+*.zip
+*.sha256
+score*.json
+*.log
+*.tmp
+*.bak
+/submission_ready/
+.study/
+.claude/
+.codex/
+.ruv-swarm/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
